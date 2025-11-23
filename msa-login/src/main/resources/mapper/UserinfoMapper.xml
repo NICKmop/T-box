@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  <mapper namespace="com.msa.login.msa_login.repository.UserinfoMapper">
+	  <select id="getUserInfo" resultType="com.msa.login.msa_login.model.vo.UserinfoVO" parameterType="com.msa.login.msa_login.model.vo.UserinfoVO">
+        select *
+        from mybatisuser
+        where userid = #{userNumber}
+    </select>
+  </mapper>

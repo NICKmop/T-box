@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: msa-login
+    
+  datasource:
+    hikari:
+      maximum-pool-size: 4
+      driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://host.docker.internal:5431/postgres
+    username: postgres
+    password: postgres
+    
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+  
+#  swagger
+  

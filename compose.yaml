@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+    volumes:
+      - "msa-data:/var/lib/postgresql/data" # docker volume
+      - "./postgresql/pg_hba.conf:/var/lib/postgresql/data/pg_hba.conf" # docker volume
+      - "./healthchecks:/healthchecks"
+    healthcheck:
+      test: /healthchecks/postgres.sh
+      interval: "5s"
+    ports:
+      - "5431:5432"
+    networks:
+      - msa-worker
+
+  redis:
+    image: redis:alpine
+    volumes:
+      - "./healthchecks:/healthchecks"
+    healthcheck:
+      test: /healthchecks/redis.sh
+      interval: "5s"
+    networks:
+      - msa-worker
+
+volumes:
+  msa-data:
+
+networks:
+  msa-worker:
